@@ -52,6 +52,7 @@ class ChatResponse(BaseModel):
     source: str = "agent"
     citations: list[CitationResponse] = Field(default_factory=list)
     evidence_status: str = "not_checked"
+    retrieval_route: str | None = None
     cached: bool = False
 
 

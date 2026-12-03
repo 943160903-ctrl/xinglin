@@ -30,6 +30,7 @@ from contexts.medical_qa.application.use_cases.answer_open_question import (
 )
 from contexts.medical_qa.domain.intents import EntityType, Intent
 from contexts.medical_qa.domain.models import QuestionUnderstanding
+from contexts.medical_qa.domain.retrieval_route import RetrievalRoute
 from contexts.medical_qa.domain.ports import IntentClassifierPort
 from contexts.medical_qa.domain.services.graph_search import KnowledgeGraphSearcher
 from contexts.medical_qa.domain.services.nl2cypher import Nl2CypherService
@@ -39,6 +40,8 @@ logger = get_logger(__name__)
 
 _EMPTY_QUESTION_ANSWER = "请输入你想咨询的大健康问题。"
 _ALL_FAILED_ANSWER = "问答服务暂时不可用，请稍后再试。"
+_DEGRADED_ANSWER = "智能问答服务暂时不可用，请稍后再试。"
+_GRAPH_EMPTY_ANSWER = "没有找到与问题匹配的知识图谱信息。"
 _CLARIFY_ANSWER = (
     "这个药品问题还不够明确：您是想查询它主要用于哪些疾病，"
     "还是想查询它的生产厂商？请补充一下，我再为您查询。"
@@ -86,6 +89,8 @@ class QAState(TypedDict, total=False):
     question: str
     history: list[dict[str, str]]
     understanding: QuestionUnderstanding
+    classification_failed: bool
+    retrieval_route: str
     graph_attempted: bool
     rag_attempted: bool
     graph_response: AnswerResponse
@@ -96,7 +101,7 @@ class QAState(TypedDict, total=False):
 class AnswerQuestionUseCase:
     def __init__(
         self,
-        classifier: IntentClassifierPort,
+        classifier: IntentClassifierPort | None,
         fixed_qa: AnswerFixedQuestionUseCase,
         open_qa: AnswerOpenQuestionUseCase,
         graph_searcher: KnowledgeGraphSearcher,
@@ -236,6 +241,7 @@ class AnswerQuestionUseCase:
         graph = StateGraph(QAState)
         graph.add_node("classify", self._classify)
         graph.add_node("clarify", self._clarify)
+        graph.add_node("degraded", self._degraded)
         graph.add_node("graph", self._run_graph)
         graph.add_node("rag", self._run_rag)
         graph.add_node("compose", self._compose)
@@ -247,35 +253,90 @@ class AnswerQuestionUseCase:
             {
                 "smalltalk": "compose",
                 "clarify": "clarify",
-                "retrieve": "graph",
+                "degraded": "degraded",
+                "graph": "graph",
+                "rag": "rag",
+                "hybrid": "graph",
+            },
+        )
+        graph.add_conditional_edges(
+            "graph",
+            self._after_graph,
+            {
+                "rag": "rag",
+                "compose": "compose",
             },
         )
         graph.add_edge("clarify", END)
-        graph.add_edge("graph", "rag")
+        graph.add_edge("degraded", END)
         graph.add_edge("rag", "compose")
         graph.add_edge("compose", END)
         return graph.compile()
 
     # ---------------------------------------------------------------- 节点
     def _classify(self, state: QAState) -> dict:
+        if self._classifier is None:
+            return {"classification_failed": True}
+
         try:
             understanding = self._classifier.classify(
                 state["question"],
                 history=state.get("history"),
             )
         except TypeError:
-            # 兼容只实现 classify(question) 的测试/自定义分类器。
             understanding = self._classifier.classify(state["question"])
-        return {"understanding": understanding}
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("意图识别失败: %s", type(exc).__name__)
+            return {"classification_failed": True}
+
+        if understanding is None:
+            return {"classification_failed": True}
+
+        route = understanding.retrieval_route
+        if route is None:
+            return {"classification_failed": True}
+
+        return {
+            "understanding": understanding,
+            "retrieval_route": route.value,
+        }
 
     @staticmethod
     def _route(state: QAState) -> str:
+        if state.get("classification_failed"):
+            return "degraded"
+
         understanding = state["understanding"]
         if understanding.primary_intent is Intent.SMALLTALK:
             return "smalltalk"
         if understanding.primary_intent is Intent.NEEDS_CLARIFICATION:
             return "clarify"
-        return "retrieve"
+
+        route = state.get("retrieval_route")
+        if route in {
+            RetrievalRoute.GRAPH.value,
+            RetrievalRoute.RAG.value,
+            RetrievalRoute.HYBRID.value,
+        }:
+            return route
+        return "degraded"
+
+    @staticmethod
+    def _after_graph(state: QAState) -> str:
+        if state.get("retrieval_route") == RetrievalRoute.HYBRID.value:
+            return "rag"
+        return "compose"
+
+    @staticmethod
+    def _degraded(state: QAState) -> dict:
+        return {
+            "final": AnswerResponse(
+                question=state["question"],
+                answer=_DEGRADED_ANSWER,
+                status="degraded",
+                source="agent",
+            )
+        }
 
     def _clarify(self, state: QAState) -> dict:
         return {
@@ -372,7 +433,61 @@ class AnswerQuestionUseCase:
             )
         return {"rag_attempted": True, "rag_response": response}
 
+    @staticmethod
+    def _with_route(response: AnswerResponse, route: RetrievalRoute) -> AnswerResponse:
+        return replace(response, retrieval_route=route.value)
+
     def _compose(self, state: QAState) -> dict:
+        route = state.get("retrieval_route")
+        question = state["question"]
+
+        understanding = state.get("understanding")
+        if (
+            understanding is not None
+            and understanding.primary_intent is Intent.SMALLTALK
+        ):
+            return self._compose_hybrid(state)
+
+        # RAG 单路：严格不读取图谱结果，也不补查图谱。
+        if route == RetrievalRoute.RAG.value:
+            rag = state.get("rag_response")
+            if rag is not None:
+                return {"final": self._with_route(rag, RetrievalRoute.RAG)}
+            return {
+                "final": AnswerResponse(
+                    question=question,
+                    answer=_DEGRADED_ANSWER,
+                    status="degraded",
+                    source="rag",
+                    retrieval_route=RetrievalRoute.RAG.value,
+                )
+            }
+
+        # 图谱单路：严格不读取 RAG，也不补查向量库。
+        if route == RetrievalRoute.GRAPH.value:
+            graph = state.get("graph_response")
+            if graph is not None and graph.status in _USABLE_STATUSES:
+                return {"final": self._with_route(graph, RetrievalRoute.GRAPH)}
+            return {
+                "final": AnswerResponse(
+                    question=question,
+                    answer=_GRAPH_EMPTY_ANSWER,
+                    status="insufficient",
+                    source="graph",
+                    retrieval_route=RetrievalRoute.GRAPH.value,
+                )
+            }
+
+        result = self._compose_hybrid(state)
+        final = result.get("final")
+        if final is not None:
+            result["final"] = self._with_route(
+                final,
+                RetrievalRoute.HYBRID,
+            )
+        return result
+
+    def _compose_hybrid(self, state: QAState) -> dict:
         understanding = state["understanding"]
         question = state["question"]
 

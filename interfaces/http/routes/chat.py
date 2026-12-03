@@ -36,5 +36,6 @@ def chat(payload: ChatRequest, request: Request) -> ChatResponse:
             for citation in response.citations
         ],
         evidence_status=response.evidence_status,
+        retrieval_route=response.retrieval_route,
         cached=cached,
     )

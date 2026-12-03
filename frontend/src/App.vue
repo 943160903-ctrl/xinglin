@@ -113,7 +113,20 @@ const streamAssistant = async (assistant, text) => {
 const buildSteps = (data) => {
   const source = data?.source || ''
   const intents = data?.intents || []
-  const steps = [{ label: '理解问题', detail: '识别意图与实体', status: 'done' }]
+  const routeLabels = {
+    graph: '知识图谱单路',
+    rag: 'RAG 单路',
+    hybrid: '双路召回',
+  }
+  const steps = [{ label: '理解问题', detail: '大模型识别意图、实体与路径', status: 'done' }]
+
+  if (data?.retrieval_route) {
+    steps.push({
+      label: `检索路径：${routeLabels[data.retrieval_route] || data.retrieval_route}`,
+      detail: '由大模型判断',
+      status: 'done',
+    })
+  }
 
   if (source === 'compound') {
     steps.push({ label: '拆解复合问题', detail: '分别处理多个健康问题', status: 'done' })
@@ -126,10 +139,17 @@ const buildSteps = (data) => {
       status: 'done',
     })
   } else {
-    steps.push({ label: '检索知识图谱', detail: 'Neo4j 实体与关系', status: 'done' })
-    steps.push({ label: '检索医学资料', detail: 'Milvus 向量召回', status: 'done' })
-    if (source === 'hybrid' || source === 'compound') {
-      steps.push({ label: '融合多路结果', detail: '图谱 + 文献', status: 'done' })
+    const route = data?.retrieval_route
+    if (route === 'graph') {
+      steps.push({ label: '检索知识图谱', detail: '仅 Neo4j 单路', status: 'done' })
+    } else if (route === 'rag') {
+      steps.push({ label: '检索医学资料', detail: '仅 Milvus 单路', status: 'done' })
+    } else {
+      steps.push({ label: '检索知识图谱', detail: 'Neo4j 实体与关系', status: 'done' })
+      steps.push({ label: '检索医学资料', detail: 'Milvus 向量召回', status: 'done' })
+      if (route === 'hybrid' || source === 'hybrid' || source === 'compound') {
+        steps.push({ label: '融合多路结果', detail: '图谱 + 文献', status: 'done' })
+      }
     }
   }
 

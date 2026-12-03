@@ -28,8 +28,8 @@ class IntentClassifierPort(Protocol):
         question: str,
         *,
         history: list[dict[str, str]] | None = None,
-    ) -> QuestionUnderstanding:
-        """返回问题理解结果；history 仅用于理解指代。"""
+    ) -> QuestionUnderstanding | None:
+        """返回问题理解结果；无法由大模型识别时返回 None。"""
 
 
 @runtime_checkable

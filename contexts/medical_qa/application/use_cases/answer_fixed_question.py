@@ -24,7 +24,7 @@ _GREETING = (
 class AnswerFixedQuestionUseCase:
     def __init__(
         self,
-        classifier: IntentClassifierPort,
+        classifier: IntentClassifierPort | None,
         query_service: FixedQuestionAnswerService,
         formatter: FixedAnswerFormatter,
     ) -> None:
@@ -41,7 +41,22 @@ class AnswerFixedQuestionUseCase:
                 status="invalid",
             )
 
+        if self._classifier is None:
+            return AnswerResponse(
+                question=question,
+                answer="智能问答服务暂时不可用，请稍后再试。",
+                status="degraded",
+                source="rule",
+            )
+
         understanding = self._classifier.classify(text)
+        if understanding is None:
+            return AnswerResponse(
+                question=question,
+                answer="智能问答服务暂时不可用，请稍后再试。",
+                status="degraded",
+                source="rule",
+            )
         return self.answer(understanding, question=text)
 
     def answer(

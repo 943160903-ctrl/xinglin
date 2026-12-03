@@ -38,9 +38,7 @@ from contexts.medical_qa.domain.services.fixed_query_service import (
 from contexts.medical_qa.domain.services.graph_search import KnowledgeGraphSearcher
 from contexts.medical_qa.domain.services.nl2cypher import Nl2CypherService
 from contexts.medical_qa.domain.services.intent_classifier import (
-    HybridIntentClassifier,
     LLMIntentClassifier,
-    RuleBasedIntentClassifier,
 )
 from contexts.medical_qa.domain.services.rag_prompt import RagPromptBuilder
 from contexts.medical_qa.infrastructure.cache import InMemoryTTLCache
@@ -88,13 +86,13 @@ class AppContainer:
         self._resolver = EntityResolver(self._graph)
         self._llm = DeepSeekLLM(settings)
 
-        rule = RuleBasedIntentClassifier(self._resolver)
-        llm_classifier = (
+        # 正常问答只使用大模型意图 + 路由；规则分类器保留给历史兼容，
+        # 不参与在线选路。
+        self._classifier = (
             LLMIntentClassifier(self._llm, self._resolver)
             if self._llm.configured
             else None
         )
-        self._classifier = HybridIntentClassifier(rule, llm_classifier)
 
         self._embeddings = ProcessBgeEmbeddings(settings)
         self._index: MilvusLiteDocumentIndex | None = None

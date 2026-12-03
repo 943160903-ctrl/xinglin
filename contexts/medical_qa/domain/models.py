@@ -9,6 +9,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from contexts.medical_qa.domain.intents import EntityType, Intent
+from contexts.medical_qa.domain.retrieval_route import RetrievalRoute
 
 
 @dataclass(frozen=True, slots=True)
@@ -70,6 +71,7 @@ class QuestionUnderstanding:
     entity: ResolvedEntity | None = None
     confidence: float = 0.0
     source: str = "rule"
+    retrieval_route: RetrievalRoute | None = None
 
     @property
     def primary_intent(self) -> Intent:

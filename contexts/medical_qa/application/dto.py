@@ -26,6 +26,8 @@ class AnswerResponse:
     citations: tuple[SourceCitation, ...] = ()
     # supported / unsupported / unchecked / not_checked
     evidence_status: str = "not_checked"
+    # graph / rag / hybrid；由大模型路由结果带出
+    retrieval_route: str | None = None
 
 
 @dataclass(frozen=True, slots=True)

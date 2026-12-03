@@ -18,6 +18,7 @@ from contexts.medical_qa.domain.intents import (
     Intent,
 )
 from contexts.medical_qa.domain.models import QuestionUnderstanding, ResolvedEntity
+from contexts.medical_qa.domain.retrieval_route import RetrievalRoute
 from contexts.medical_qa.domain.ports import LLMPort
 from contexts.medical_qa.domain.services.entity_resolver import (
     ALL_ENTITY_TYPES,
@@ -327,6 +328,13 @@ class LLMIntentClassifier:
         if not isinstance(raw_intents, list):
             return None
 
+        try:
+            route = RetrievalRoute(str(data.get("route") or "").strip())
+        except ValueError:
+            # 没有合法 route 时视为 LLM 结果无效，由编排层降级；
+            # 绝不在这里用规则兜底选路。
+            return None
+
         intents: list[Intent] = []
         for value in raw_intents:
             try:
@@ -367,6 +375,7 @@ class LLMIntentClassifier:
             entity=entity,
             confidence=confidence,
             source="llm",
+            retrieval_route=route,
         )
 
     def _parse_entity(
@@ -409,18 +418,30 @@ class LLMIntentClassifier:
             "intents 必须使用 [\"drug_producer\"]，不要使用 [\"drug_disease\"]。\n"
             "当用户同时询问某疾病的药品和这些药品的厂家时，"
             "intents 使用 [\"disease_drug_producer\"]。\n"
+            "必须同时给出 route，且只能是 graph / rag / hybrid 之一：\n"
+            "- graph：问题有明确实体，且问的是图谱中可直接查到的结构化关系，"
+            "例如症状、药品、食品、检查、科室、厂商、并发症；\n"
+            "- rag：没有明确实体，或问题需要解释、建议、比较、总结、资料性回答；\n"
+            "- hybrid：既有明确实体，又需要解释/补充，或你无法确定时。\n"
+            "route 必须由你根据问题语义判断，不能依赖关键词映射。\n"
             "示例：问题“滋补生发片的厂商是哪些”，输出 "
             '{"intents": ["drug_producer"], '
-            '"entity": {"name": "滋补生发片", "type": "Drug"}, "confidence": 0.95}\n'
+            '"entity": {"name": "滋补生发片", "type": "Drug"}, '
+            '"route": "graph", "confidence": 0.95}\n'
             "示例：问题“感冒吃什么药，这些药分别属于哪个厂家”，输出 "
             '{"intents": ["disease_drug_producer"], '
-            '"entity": {"name": "感冒", "type": "Disease"}, "confidence": 0.95}\n'
+            '"entity": {"name": "感冒", "type": "Disease"}, '
+            '"route": "graph", "confidence": 0.95}\n'
+            "示例：问题“最近总是睡不好应该注意什么”，输出 "
+            '{"intents": ["open_question"], "entity": null, '
+            '"route": "rag", "confidence": 0.9}\n'
             "如果问题无法归入固定类型，intents 使用 [\"open_question\"]；"
             "问候寒暄使用 [\"smalltalk\"]。\n"
             "输出格式示例："
             '{"intents": ["disease_symptom"], '
-            '"entity": {"name": "感冒", "type": "Disease"}, "confidence": 0.9}\n'
-            "没有实体时 entity 为 null。"
+            '"entity": {"name": "感冒", "type": "Disease"}, '
+            '"route": "graph", "confidence": 0.9}\n'
+            "没有实体时 entity 为 null，但 route 仍然必须给出。"
         )
 
 

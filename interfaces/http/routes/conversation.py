@@ -120,6 +120,7 @@ def _to_chat_response(response) -> ChatResponse:
             for citation in response.citations
         ],
         evidence_status=response.evidence_status,
+        retrieval_route=response.retrieval_route,
     )
 
 
