@@ -1,0 +1,470 @@
+:root {
+  --admin-ink: #34463b;
+  --admin-soft: #65796d;
+  --admin-muted: #94a79b;
+  --admin-line: #d8e8dc;
+  --admin-paper: #f1f7f1;
+  --admin-card: #fbfdfb;
+  --admin-accent: #6fa88a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  color: var(--admin-ink);
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  background: var(--admin-paper);
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+.admin-shell {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+.admin-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 28px;
+  background: #f8fbf8;
+  border-bottom: 1px solid var(--admin-line);
+}
+
+.admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.admin-mark {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  color: #fff;
+  font-family: "Songti SC", STSong, serif;
+  font-size: 21px;
+  background: var(--admin-accent);
+  border-radius: 8px;
+}
+
+.admin-title {
+  font-family: "Songti SC", STSong, serif;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.admin-sub {
+  margin-top: 3px;
+  color: var(--admin-muted);
+  font-size: 10px;
+}
+
+.admin-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.admin-header-actions a {
+  color: #5f8e77;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.admin-header-actions a:hover {
+  text-decoration: underline;
+}
+
+.admin-login {
+  display: grid;
+  min-height: calc(100vh - 72px);
+  place-items: center;
+  padding: 30px;
+  background:
+    radial-gradient(circle at 15% 5%, rgba(111, 168, 138, 0.12), transparent 32%),
+    var(--admin-paper);
+}
+
+.login-card {
+  width: min(420px, 100%);
+  padding: 36px;
+  background: var(--admin-card);
+  border: 1px solid var(--admin-line);
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(62, 96, 77, 0.08);
+}
+
+.login-eyebrow,
+.page-eyebrow {
+  margin: 0 0 8px;
+  color: var(--admin-accent);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.login-card h1 {
+  margin: 0 0 10px;
+  font-family: "Songti SC", STSong, serif;
+  font-size: 28px;
+}
+
+.login-copy {
+  margin: 0 0 22px;
+  color: var(--admin-muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.login-button {
+  width: 100%;
+  margin-top: 14px;
+}
+
+.admin-layout {
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  grid-template-columns: 214px minmax(0, 1fr);
+}
+
+.admin-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 22px 13px;
+  background: #f8fbf8;
+  border-right: 1px solid var(--admin-line);
+}
+
+.admin-nav-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  padding: 11px 12px;
+  color: var(--admin-soft);
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.admin-nav-item:hover {
+  background: #edf7f0;
+}
+
+.admin-nav-item.active {
+  color: var(--admin-ink);
+  background: #e3f0e8;
+  border-color: #bfdcc9;
+}
+
+.admin-nav-item span {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-nav-item small {
+  color: var(--admin-muted);
+  font-size: 10px;
+}
+
+.admin-sidebar-note {
+  margin-top: auto;
+  padding: 14px 8px 0;
+  color: var(--admin-muted);
+  font-size: 10px;
+  line-height: 1.8;
+  border-top: 1px solid var(--admin-line);
+}
+
+.admin-content {
+  min-width: 0;
+  padding: 28px 32px 40px;
+}
+
+.page-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.page-heading h2 {
+  margin: 0;
+  font-family: "Songti SC", STSong, serif;
+  font-size: 26px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.toolbar-count {
+  margin-left: auto;
+  color: var(--admin-muted);
+  font-size: 10px;
+}
+
+.node-table {
+  overflow: hidden;
+  border: 1px solid var(--admin-line);
+  border-radius: 9px;
+}
+
+.property-preview {
+  color: #779284;
+  font-family: Consolas, monospace;
+  font-size: 10px;
+}
+
+.relation-create-card {
+  max-width: 1040px;
+  padding: 18px;
+  background: var(--admin-card);
+  border: 1px solid var(--admin-line);
+  border-radius: 10px;
+}
+
+.relation-form-grid {
+  display: grid;
+  align-items: end;
+  grid-template-columns: 1.1fr 1fr 1fr auto;
+  gap: 12px;
+}
+
+.relation-form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.relation-form-grid label > span {
+  color: var(--admin-soft);
+  font-size: 11px;
+}
+
+.relation-type-tag {
+  min-height: 24px;
+  color: #4d7a61;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.relation-submit {
+  padding-bottom: 1px;
+}
+
+.relation-tip {
+  margin: 12px 0 0;
+  color: var(--admin-muted);
+  font-size: 10px;
+}
+
+.relation-toolbar {
+  margin-top: 18px;
+}
+
+.upload-card {
+  max-width: 720px;
+  padding: 28px;
+  text-align: center;
+  background: var(--admin-card);
+  border: 1px dashed #bcd9c5;
+  border-radius: 12px;
+}
+
+.upload-icon {
+  display: inline-grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  color: var(--admin-accent);
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid #cfe3d4;
+  border-radius: 10px;
+}
+
+.upload-card h3 {
+  margin: 14px 0 8px;
+  font-family: "Songti SC", STSong, serif;
+  font-size: 22px;
+}
+
+.upload-card p {
+  margin: 0 auto 18px;
+  max-width: 520px;
+  color: var(--admin-muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.upload-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.selected-file {
+  margin: 14px 0 0 !important;
+  color: #5f8e77 !important;
+  font-size: 11px;
+}
+
+.job-card {
+  max-width: 720px;
+  margin-top: 16px;
+  padding: 18px;
+  background: var(--admin-card);
+  border: 1px solid var(--admin-line);
+  border-radius: 10px;
+}
+
+.job-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.job-card p {
+  margin: 5px 0;
+  color: var(--admin-muted);
+  font-size: 11px;
+}
+
+.job-error {
+  color: #b65c45 !important;
+}
+
+.job-report {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 12px;
+  padding-top: 10px;
+  color: #587d6a;
+  font-size: 11px;
+  border-top: 1px solid var(--admin-line);
+}
+
+.overview-grid {
+  display: grid;
+  max-width: 900px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.overview-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  background: var(--admin-card);
+  border: 1px solid var(--admin-line);
+  border-radius: 10px;
+}
+
+.overview-card span {
+  color: var(--admin-muted);
+  font-size: 10px;
+}
+
+.overview-card strong {
+  font-family: "Songti SC", STSong, serif;
+  font-size: 30px;
+  font-weight: 500;
+}
+
+.overview-checks {
+  max-width: 900px;
+  margin-top: 16px;
+  padding: 8px 18px;
+  background: var(--admin-card);
+  border: 1px solid var(--admin-line);
+  border-radius: 10px;
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  color: var(--admin-soft);
+  font-size: 11px;
+  border-bottom: 1px solid #edf3ee;
+}
+
+.check-row:last-child {
+  border-bottom: 0;
+}
+
+.check-row b {
+  color: #4d7a61;
+  font-weight: 500;
+}
+
+@media (max-width: 760px) {
+  .admin-header {
+    padding: 12px 16px;
+  }
+
+  .admin-sub,
+  .admin-header-actions a {
+    display: none;
+  }
+
+  .admin-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-sidebar {
+    flex-direction: row;
+    overflow-x: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--admin-line);
+  }
+
+  .admin-nav-item {
+    width: auto;
+    flex: 0 0 auto;
+  }
+
+  .admin-sidebar-note {
+    display: none;
+  }
+
+  .admin-content {
+    padding: 20px 16px 30px;
+  }
+
+  .overview-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}

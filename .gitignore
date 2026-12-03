@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# 环境与密钥
+.env
+.env.local
+
+# 运行期数据
+milvus_agent.db
+*.log
+.tools/
+
+# 文档提取产物
+docs/_req*.txt
+
+# IDE
+.idea/
+.vscode/

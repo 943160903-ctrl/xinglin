@@ -1,0 +1,1794 @@
+{
+  "meta": {
+    "generated_at": "2026-12-02T21:14:52+08:00",
+    "source": "Neo4j snapshot",
+    "diseases": [
+      "高血压",
+      "百日咳",
+      "苯中毒",
+      "糖尿病"
+    ],
+    "node_count": 172,
+    "link_count": 183,
+    "note": "当前为前端静态快照；实时图谱需要后端提供只读节点/关系接口。"
+  },
+  "nodes": [
+    {
+      "id": "Check:先令氏指数",
+      "name": "先令氏指数",
+      "type": "Check"
+    },
+    {
+      "id": "Check:动态血压监测(ABPM)",
+      "name": "动态血压监测(ABPM)",
+      "type": "Check"
+    },
+    {
+      "id": "Check:口服葡萄糖耐量试验",
+      "name": "口服葡萄糖耐量试验",
+      "type": "Check"
+    },
+    {
+      "id": "Check:周围血白细胞计数及分类检验",
+      "name": "周围血白细胞计数及分类检验",
+      "type": "Check"
+    },
+    {
+      "id": "Check:尿糖（GLU）",
+      "name": "尿糖（GLU）",
+      "type": "Check"
+    },
+    {
+      "id": "Check:心电图",
+      "name": "心电图",
+      "type": "Check"
+    },
+    {
+      "id": "Check:抗胰岛素受体抗体",
+      "name": "抗胰岛素受体抗体",
+      "type": "Check"
+    },
+    {
+      "id": "Check:极低密度脂蛋白胆固醇（VLDL-c，VLDL-ch ）",
+      "name": "极低密度脂蛋白胆固醇（VLDL-c，VLDL-ch ）",
+      "type": "Check"
+    },
+    {
+      "id": "Check:甘油三酯",
+      "name": "甘油三酯",
+      "type": "Check"
+    },
+    {
+      "id": "Check:白细胞介素4（iL-4）",
+      "name": "白细胞介素4（iL-4）",
+      "type": "Check"
+    },
+    {
+      "id": "Check:白细胞分类计数",
+      "name": "白细胞分类计数",
+      "type": "Check"
+    },
+    {
+      "id": "Check:空腹血葡萄糖",
+      "name": "空腹血葡萄糖",
+      "type": "Check"
+    },
+    {
+      "id": "Check:紧张度与动脉壁状态",
+      "name": "紧张度与动脉壁状态",
+      "type": "Check"
+    },
+    {
+      "id": "Check:红细胞聚集性",
+      "name": "红细胞聚集性",
+      "type": "Check"
+    },
+    {
+      "id": "Check:耳、鼻、咽拭子细菌培养",
+      "name": "耳、鼻、咽拭子细菌培养",
+      "type": "Check"
+    },
+    {
+      "id": "Check:胰岛素",
+      "name": "胰岛素",
+      "type": "Check"
+    },
+    {
+      "id": "Check:胰岛素原",
+      "name": "胰岛素原",
+      "type": "Check"
+    },
+    {
+      "id": "Check:血压",
+      "name": "血压",
+      "type": "Check"
+    },
+    {
+      "id": "Check:血常规",
+      "name": "血常规",
+      "type": "Check"
+    },
+    {
+      "id": "Check:血清乙酰乙酸",
+      "name": "血清乙酰乙酸",
+      "type": "Check"
+    },
+    {
+      "id": "Check:血清白细胞介素3",
+      "name": "血清白细胞介素3",
+      "type": "Check"
+    },
+    {
+      "id": "Check:血管紧张素Ⅱ",
+      "name": "血管紧张素Ⅱ",
+      "type": "Check"
+    },
+    {
+      "id": "Check:血糖",
+      "name": "血糖",
+      "type": "Check"
+    },
+    {
+      "id": "Check:血糖仪试纸带法",
+      "name": "血糖仪试纸带法",
+      "type": "Check"
+    },
+    {
+      "id": "Check:速尿激发试验",
+      "name": "速尿激发试验",
+      "type": "Check"
+    },
+    {
+      "id": "Check:酶联免疫吸附试验",
+      "name": "酶联免疫吸附试验",
+      "type": "Check"
+    },
+    {
+      "id": "Check:骨髓象分析",
+      "name": "骨髓象分析",
+      "type": "Check"
+    },
+    {
+      "id": "Department:内分泌科",
+      "name": "内分泌科",
+      "type": "Department"
+    },
+    {
+      "id": "Department:小儿内科",
+      "name": "小儿内科",
+      "type": "Department"
+    },
+    {
+      "id": "Department:急诊科",
+      "name": "急诊科",
+      "type": "Department"
+    },
+    {
+      "id": "Disease:小儿咳嗽",
+      "name": "小儿咳嗽",
+      "type": "Disease"
+    },
+    {
+      "id": "Disease:百日咳",
+      "name": "百日咳",
+      "type": "Disease"
+    },
+    {
+      "id": "Disease:糖尿病",
+      "name": "糖尿病",
+      "type": "Disease"
+    },
+    {
+      "id": "Disease:糖尿病乳酸性酸中毒",
+      "name": "糖尿病乳酸性酸中毒",
+      "type": "Disease"
+    },
+    {
+      "id": "Disease:糖尿病性神经病",
+      "name": "糖尿病性神经病",
+      "type": "Disease"
+    },
+    {
+      "id": "Disease:糖尿病酮症酸中毒",
+      "name": "糖尿病酮症酸中毒",
+      "type": "Disease"
+    },
+    {
+      "id": "Disease:维生素A摄入过多",
+      "name": "维生素A摄入过多",
+      "type": "Disease"
+    },
+    {
+      "id": "Disease:职业病",
+      "name": "职业病",
+      "type": "Disease"
+    },
+    {
+      "id": "Disease:肺不张",
+      "name": "肺不张",
+      "type": "Disease"
+    },
+    {
+      "id": "Disease:苯中毒",
+      "name": "苯中毒",
+      "type": "Disease"
+    },
+    {
+      "id": "Disease:贫血",
+      "name": "贫血",
+      "type": "Disease"
+    },
+    {
+      "id": "Disease:高血压",
+      "name": "高血压",
+      "type": "Disease"
+    },
+    {
+      "id": "Drug:Ⅰ",
+      "name": "Ⅰ",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:二十五味珊瑚丸",
+      "name": "二十五味珊瑚丸",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:仁青芒觉",
+      "name": "仁青芒觉",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:伏格列波糖片",
+      "name": "伏格列波糖片",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:十一味金色丸",
+      "name": "十一味金色丸",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:十八味诃子利尿胶囊",
+      "name": "十八味诃子利尿胶囊",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:卡维地洛片",
+      "name": "卡维地洛片",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:厄贝沙坦片",
+      "name": "厄贝沙坦片",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:吲达帕胺滴丸",
+      "name": "吲达帕胺滴丸",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:回心康片",
+      "name": "回心康片",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:地塞米松磷酸钠注射液",
+      "name": "地塞米松磷酸钠注射液",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:复方天麻蜜环糖肽片",
+      "name": "复方天麻蜜环糖肽片",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:大月晶丸",
+      "name": "大月晶丸",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:天麦消渴片",
+      "name": "天麦消渴片",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:布美他尼片",
+      "name": "布美他尼片",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:抗饥消渴片",
+      "name": "抗饥消渴片",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:替米沙坦片",
+      "name": "替米沙坦片",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:注射用呋塞米",
+      "name": "注射用呋塞米",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:注射用布美他尼",
+      "name": "注射用布美他尼",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:注射用硫代硫酸钠",
+      "name": "注射用硫代硫酸钠",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:注射用鼠神经生长因子",
+      "name": "注射用鼠神经生长因子",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:消渴平片",
+      "name": "消渴平片",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:消渴灵片",
+      "name": "消渴灵片",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:渴乐宁胶囊",
+      "name": "渴乐宁胶囊",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:玉泉颗粒",
+      "name": "玉泉颗粒",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:环酯红霉素片",
+      "name": "环酯红霉素片",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:琥乙红霉素片",
+      "name": "琥乙红霉素片",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:琥乙红霉素颗粒",
+      "name": "琥乙红霉素颗粒",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:百咳静糖浆",
+      "name": "百咳静糖浆",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:盐酸乐卡地平片",
+      "name": "盐酸乐卡地平片",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:盐酸二甲双胍片",
+      "name": "盐酸二甲双胍片",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:盐酸二甲双胍缓释片",
+      "name": "盐酸二甲双胍缓释片",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:盐酸利多卡因注射液",
+      "name": "盐酸利多卡因注射液",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:盐酸拉贝洛尔片",
+      "name": "盐酸拉贝洛尔片",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:盐酸贝那普利片",
+      "name": "盐酸贝那普利片",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:硝苯地平缓释片Ⅰ",
+      "name": "硝苯地平缓释片Ⅰ",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:穿心莲内酯片",
+      "name": "穿心莲内酯片",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:米格列醇片",
+      "name": "米格列醇片",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:红霉素肠溶片",
+      "name": "红霉素肠溶片",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:缬沙坦胶囊",
+      "name": "缬沙坦胶囊",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:脑立清丸",
+      "name": "脑立清丸",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:苯磺酸氨氯地平胶囊",
+      "name": "苯磺酸氨氯地平胶囊",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:薯蓣皂苷片",
+      "name": "薯蓣皂苷片",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:赖诺普利片",
+      "name": "赖诺普利片",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:降糖宁胶囊",
+      "name": "降糖宁胶囊",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:马来酸依那普利片",
+      "name": "马来酸依那普利片",
+      "type": "Drug"
+    },
+    {
+      "id": "Drug:马来酸氨氯地平片",
+      "name": "马来酸氨氯地平片",
+      "type": "Drug"
+    },
+    {
+      "id": "Food:五谷糙米粥",
+      "name": "五谷糙米粥",
+      "type": "Food"
+    },
+    {
+      "id": "Food:五豆补益糙米粥",
+      "name": "五豆补益糙米粥",
+      "type": "Food"
+    },
+    {
+      "id": "Food:冰糖",
+      "name": "冰糖",
+      "type": "Food"
+    },
+    {
+      "id": "Food:南瓜子仁",
+      "name": "南瓜子仁",
+      "type": "Food"
+    },
+    {
+      "id": "Food:咸鸭蛋",
+      "name": "咸鸭蛋",
+      "type": "Food"
+    },
+    {
+      "id": "Food:圆白菜",
+      "name": "圆白菜",
+      "type": "Food"
+    },
+    {
+      "id": "Food:大豆",
+      "name": "大豆",
+      "type": "Food"
+    },
+    {
+      "id": "Food:小白菜",
+      "name": "小白菜",
+      "type": "Food"
+    },
+    {
+      "id": "Food:小黄瓜凉拌面",
+      "name": "小黄瓜凉拌面",
+      "type": "Food"
+    },
+    {
+      "id": "Food:山楂核桃茶",
+      "name": "山楂核桃茶",
+      "type": "Food"
+    },
+    {
+      "id": "Food:排骨汤",
+      "name": "排骨汤",
+      "type": "Food"
+    },
+    {
+      "id": "Food:木耳核桃炖豆腐",
+      "name": "木耳核桃炖豆腐",
+      "type": "Food"
+    },
+    {
+      "id": "Food:杏仁",
+      "name": "杏仁",
+      "type": "Food"
+    },
+    {
+      "id": "Food:松子仁",
+      "name": "松子仁",
+      "type": "Food"
+    },
+    {
+      "id": "Food:枸杞核桃粥",
+      "name": "枸杞核桃粥",
+      "type": "Food"
+    },
+    {
+      "id": "Food:樱桃番茄",
+      "name": "樱桃番茄",
+      "type": "Food"
+    },
+    {
+      "id": "Food:海参（水浸）",
+      "name": "海参（水浸）",
+      "type": "Food"
+    },
+    {
+      "id": "Food:海虾",
+      "name": "海虾",
+      "type": "Food"
+    },
+    {
+      "id": "Food:海螺",
+      "name": "海螺",
+      "type": "Food"
+    },
+    {
+      "id": "Food:海蟹",
+      "name": "海蟹",
+      "type": "Food"
+    },
+    {
+      "id": "Food:清盐菜花",
+      "name": "清盐菜花",
+      "type": "Food"
+    },
+    {
+      "id": "Food:清蒸鸡蛋羹",
+      "name": "清蒸鸡蛋羹",
+      "type": "Food"
+    },
+    {
+      "id": "Food:灵芝羹",
+      "name": "灵芝羹",
+      "type": "Food"
+    },
+    {
+      "id": "Food:猪肉(瘦)",
+      "name": "猪肉(瘦)",
+      "type": "Food"
+    },
+    {
+      "id": "Food:白菜蛋花粥",
+      "name": "白菜蛋花粥",
+      "type": "Food"
+    },
+    {
+      "id": "Food:百合双耳鸡蛋羹",
+      "name": "百合双耳鸡蛋羹",
+      "type": "Food"
+    },
+    {
+      "id": "Food:糖桂花",
+      "name": "糖桂花",
+      "type": "Food"
+    },
+    {
+      "id": "Food:素炒小白菜",
+      "name": "素炒小白菜",
+      "type": "Food"
+    },
+    {
+      "id": "Food:素熘菜花",
+      "name": "素熘菜花",
+      "type": "Food"
+    },
+    {
+      "id": "Food:紫菜芙蓉汤",
+      "name": "紫菜芙蓉汤",
+      "type": "Food"
+    },
+    {
+      "id": "Food:罗汉果雪耳鸡汤",
+      "name": "罗汉果雪耳鸡汤",
+      "type": "Food"
+    },
+    {
+      "id": "Food:翡翠莲藕片",
+      "name": "翡翠莲藕片",
+      "type": "Food"
+    },
+    {
+      "id": "Food:胡萝卜粥",
+      "name": "胡萝卜粥",
+      "type": "Food"
+    },
+    {
+      "id": "Food:腐竹",
+      "name": "腐竹",
+      "type": "Food"
+    },
+    {
+      "id": "Food:芝麻",
+      "name": "芝麻",
+      "type": "Food"
+    },
+    {
+      "id": "Food:芹菜",
+      "name": "芹菜",
+      "type": "Food"
+    },
+    {
+      "id": "Food:芹菜粥",
+      "name": "芹菜粥",
+      "type": "Food"
+    },
+    {
+      "id": "Food:茄子",
+      "name": "茄子",
+      "type": "Food"
+    },
+    {
+      "id": "Food:葛根粉粥",
+      "name": "葛根粉粥",
+      "type": "Food"
+    },
+    {
+      "id": "Food:蜂蜜",
+      "name": "蜂蜜",
+      "type": "Food"
+    },
+    {
+      "id": "Food:螃蟹",
+      "name": "螃蟹",
+      "type": "Food"
+    },
+    {
+      "id": "Food:西葫芦",
+      "name": "西葫芦",
+      "type": "Food"
+    },
+    {
+      "id": "Food:豆腐干炒韭菜",
+      "name": "豆腐干炒韭菜",
+      "type": "Food"
+    },
+    {
+      "id": "Food:辣椒(青、尖)",
+      "name": "辣椒(青、尖)",
+      "type": "Food"
+    },
+    {
+      "id": "Food:青椒",
+      "name": "青椒",
+      "type": "Food"
+    },
+    {
+      "id": "Food:香脆芹菜叶",
+      "name": "香脆芹菜叶",
+      "type": "Food"
+    },
+    {
+      "id": "Food:鸡肉",
+      "name": "鸡肉",
+      "type": "Food"
+    },
+    {
+      "id": "Food:鸡肝",
+      "name": "鸡肝",
+      "type": "Food"
+    },
+    {
+      "id": "Food:鸡蛋",
+      "name": "鸡蛋",
+      "type": "Food"
+    },
+    {
+      "id": "Food:麦芽糖",
+      "name": "麦芽糖",
+      "type": "Food"
+    },
+    {
+      "id": "Food:黄瓜三丝汤",
+      "name": "黄瓜三丝汤",
+      "type": "Food"
+    },
+    {
+      "id": "Food:黄瓜拌兔丝",
+      "name": "黄瓜拌兔丝",
+      "type": "Food"
+    },
+    {
+      "id": "Food:黄瓜拌皮丝",
+      "name": "黄瓜拌皮丝",
+      "type": "Food"
+    },
+    {
+      "id": "Food:黄豆莲藕排骨汤",
+      "name": "黄豆莲藕排骨汤",
+      "type": "Food"
+    },
+    {
+      "id": "Symptom:乏力",
+      "name": "乏力",
+      "type": "Symptom"
+    },
+    {
+      "id": "Symptom:低热",
+      "name": "低热",
+      "type": "Symptom"
+    },
+    {
+      "id": "Symptom:口渴",
+      "name": "口渴",
+      "type": "Symptom"
+    },
+    {
+      "id": "Symptom:吸气时有蝉鸣音",
+      "name": "吸气时有蝉鸣音",
+      "type": "Symptom"
+    },
+    {
+      "id": "Symptom:多尿",
+      "name": "多尿",
+      "type": "Symptom"
+    },
+    {
+      "id": "Symptom:多饮",
+      "name": "多饮",
+      "type": "Symptom"
+    },
+    {
+      "id": "Symptom:头晕",
+      "name": "头晕",
+      "type": "Symptom"
+    },
+    {
+      "id": "Symptom:头晕目眩",
+      "name": "头晕目眩",
+      "type": "Symptom"
+    },
+    {
+      "id": "Symptom:尿糖",
+      "name": "尿糖",
+      "type": "Symptom"
+    },
+    {
+      "id": "Symptom:心脏主动脉瓣返流",
+      "name": "心脏主动脉瓣返流",
+      "type": "Symptom"
+    },
+    {
+      "id": "Symptom:恶心",
+      "name": "恶心",
+      "type": "Symptom"
+    },
+    {
+      "id": "Symptom:惊厥",
+      "name": "惊厥",
+      "type": "Symptom"
+    },
+    {
+      "id": "Symptom:感觉障碍",
+      "name": "感觉障碍",
+      "type": "Symptom"
+    },
+    {
+      "id": "Symptom:抽搐",
+      "name": "抽搐",
+      "type": "Symptom"
+    },
+    {
+      "id": "Symptom:气阴两虚",
+      "name": "气阴两虚",
+      "type": "Symptom"
+    },
+    {
+      "id": "Symptom:消瘦",
+      "name": "消瘦",
+      "type": "Symptom"
+    },
+    {
+      "id": "Symptom:烦渴多饮",
+      "name": "烦渴多饮",
+      "type": "Symptom"
+    },
+    {
+      "id": "Symptom:痉挛性咳嗽",
+      "name": "痉挛性咳嗽",
+      "type": "Symptom"
+    },
+    {
+      "id": "Symptom:眼花",
+      "name": "眼花",
+      "type": "Symptom"
+    },
+    {
+      "id": "Symptom:神经性呕吐",
+      "name": "神经性呕吐",
+      "type": "Symptom"
+    },
+    {
+      "id": "Symptom:肺阴虚",
+      "name": "肺阴虚",
+      "type": "Symptom"
+    },
+    {
+      "id": "Symptom:胸闷",
+      "name": "胸闷",
+      "type": "Symptom"
+    },
+    {
+      "id": "Symptom:血压高",
+      "name": "血压高",
+      "type": "Symptom"
+    },
+    {
+      "id": "Symptom:血糖值升高",
+      "name": "血糖值升高",
+      "type": "Symptom"
+    },
+    {
+      "id": "Symptom:血糖升高",
+      "name": "血糖升高",
+      "type": "Symptom"
+    },
+    {
+      "id": "Symptom:重压感、紧箍感...",
+      "name": "重压感、紧箍感...",
+      "type": "Symptom"
+    },
+    {
+      "id": "Symptom:闫鹏辉",
+      "name": "闫鹏辉",
+      "type": "Symptom"
+    },
+    {
+      "id": "Symptom:颈部搏动",
+      "name": "颈部搏动",
+      "type": "Symptom"
+    },
+    {
+      "id": "Symptom:餐后血糖高",
+      "name": "餐后血糖高",
+      "type": "Symptom"
+    }
+  ],
+  "links": [
+    {
+      "source": "Disease:高血压",
+      "target": "Food:芹菜粥",
+      "type": "recommand_eat"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Food:香脆芹菜叶",
+      "type": "recommand_eat"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Food:素熘菜花",
+      "type": "recommand_eat"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Food:灵芝羹",
+      "type": "recommand_eat"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Food:葛根粉粥",
+      "type": "recommand_eat"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Food:清盐菜花",
+      "type": "recommand_eat"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Food:胡萝卜粥",
+      "type": "recommand_eat"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Drug:薯蓣皂苷片",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Drug:马来酸氨氯地平片",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Drug:复方天麻蜜环糖肽片",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Drug:缬沙坦胶囊",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Drug:马来酸依那普利片",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Drug:硝苯地平缓释片Ⅰ",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Drug:脑立清丸",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Drug:替米沙坦片",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Drug:卡维地洛片",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Drug:苯磺酸氨氯地平胶囊",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Drug:厄贝沙坦片",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Drug:Ⅰ",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Drug:吲达帕胺滴丸",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Drug:赖诺普利片",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Drug:二十五味珊瑚丸",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Drug:盐酸乐卡地平片",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Drug:回心康片",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Drug:盐酸拉贝洛尔片",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Drug:盐酸贝那普利片",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Symptom:颈部搏动",
+      "type": "has_symptom"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Symptom:头晕目眩",
+      "type": "has_symptom"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Symptom:头晕",
+      "type": "has_symptom"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Symptom:重压感、紧箍感...",
+      "type": "has_symptom"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Symptom:心脏主动脉瓣返流",
+      "type": "has_symptom"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Symptom:乏力",
+      "type": "has_symptom"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Symptom:血压高",
+      "type": "has_symptom"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Symptom:眼花",
+      "type": "has_symptom"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Symptom:神经性呕吐",
+      "type": "has_symptom"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Food:咸鸭蛋",
+      "type": "no_eat"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Food:鸡肝",
+      "type": "no_eat"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Food:腐竹",
+      "type": "no_eat"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Food:杏仁",
+      "type": "no_eat"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Food:南瓜子仁",
+      "type": "do_eat"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Food:鸡肉",
+      "type": "do_eat"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Food:松子仁",
+      "type": "do_eat"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Food:芝麻",
+      "type": "do_eat"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Drug:厄贝沙坦片",
+      "type": "command_drug"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Drug:二十五味珊瑚丸",
+      "type": "command_drug"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Check:速尿激发试验",
+      "type": "need_check"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Check:血压",
+      "type": "need_check"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Check:紧张度与动脉壁状态",
+      "type": "need_check"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Check:白细胞介素4（iL-4）",
+      "type": "need_check"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Check:心电图",
+      "type": "need_check"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Check:甘油三酯",
+      "type": "need_check"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Check:血清白细胞介素3",
+      "type": "need_check"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Check:红细胞聚集性",
+      "type": "need_check"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Check:动态血压监测(ABPM)",
+      "type": "need_check"
+    },
+    {
+      "source": "Disease:高血压",
+      "target": "Check:血管紧张素Ⅱ",
+      "type": "need_check"
+    },
+    {
+      "source": "Disease:百日咳",
+      "target": "Food:百合双耳鸡蛋羹",
+      "type": "recommand_eat"
+    },
+    {
+      "source": "Disease:百日咳",
+      "target": "Food:黄瓜拌皮丝",
+      "type": "recommand_eat"
+    },
+    {
+      "source": "Disease:百日咳",
+      "target": "Food:罗汉果雪耳鸡汤",
+      "type": "recommand_eat"
+    },
+    {
+      "source": "Disease:百日咳",
+      "target": "Food:黄瓜拌兔丝",
+      "type": "recommand_eat"
+    },
+    {
+      "source": "Disease:百日咳",
+      "target": "Food:黄瓜三丝汤",
+      "type": "recommand_eat"
+    },
+    {
+      "source": "Disease:百日咳",
+      "target": "Food:排骨汤",
+      "type": "recommand_eat"
+    },
+    {
+      "source": "Disease:百日咳",
+      "target": "Food:小黄瓜凉拌面",
+      "type": "recommand_eat"
+    },
+    {
+      "source": "Disease:百日咳",
+      "target": "Food:清蒸鸡蛋羹",
+      "type": "recommand_eat"
+    },
+    {
+      "source": "Disease:百日咳",
+      "target": "Drug:穿心莲内酯片",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:百日咳",
+      "target": "Drug:琥乙红霉素片",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:百日咳",
+      "target": "Drug:环酯红霉素片",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:百日咳",
+      "target": "Drug:琥乙红霉素颗粒",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:百日咳",
+      "target": "Drug:红霉素肠溶片",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:百日咳",
+      "target": "Drug:百咳静糖浆",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:百日咳",
+      "target": "Symptom:肺阴虚",
+      "type": "has_symptom"
+    },
+    {
+      "source": "Disease:百日咳",
+      "target": "Symptom:胸闷",
+      "type": "has_symptom"
+    },
+    {
+      "source": "Disease:百日咳",
+      "target": "Symptom:惊厥",
+      "type": "has_symptom"
+    },
+    {
+      "source": "Disease:百日咳",
+      "target": "Symptom:抽搐",
+      "type": "has_symptom"
+    },
+    {
+      "source": "Disease:百日咳",
+      "target": "Symptom:痉挛性咳嗽",
+      "type": "has_symptom"
+    },
+    {
+      "source": "Disease:百日咳",
+      "target": "Symptom:吸气时有蝉鸣音",
+      "type": "has_symptom"
+    },
+    {
+      "source": "Disease:百日咳",
+      "target": "Symptom:闫鹏辉",
+      "type": "has_symptom"
+    },
+    {
+      "source": "Disease:百日咳",
+      "target": "Symptom:低热",
+      "type": "has_symptom"
+    },
+    {
+      "source": "Disease:百日咳",
+      "target": "Food:螃蟹",
+      "type": "no_eat"
+    },
+    {
+      "source": "Disease:百日咳",
+      "target": "Food:海蟹",
+      "type": "no_eat"
+    },
+    {
+      "source": "Disease:百日咳",
+      "target": "Food:海螺",
+      "type": "no_eat"
+    },
+    {
+      "source": "Disease:百日咳",
+      "target": "Food:海虾",
+      "type": "no_eat"
+    },
+    {
+      "source": "Disease:百日咳",
+      "target": "Food:南瓜子仁",
+      "type": "do_eat"
+    },
+    {
+      "source": "Disease:百日咳",
+      "target": "Food:小白菜",
+      "type": "do_eat"
+    },
+    {
+      "source": "Disease:百日咳",
+      "target": "Food:圆白菜",
+      "type": "do_eat"
+    },
+    {
+      "source": "Disease:百日咳",
+      "target": "Food:樱桃番茄",
+      "type": "do_eat"
+    },
+    {
+      "source": "Disease:百日咳",
+      "target": "Drug:穿心莲内酯片",
+      "type": "command_drug"
+    },
+    {
+      "source": "Disease:百日咳",
+      "target": "Drug:百咳静糖浆",
+      "type": "command_drug"
+    },
+    {
+      "source": "Disease:百日咳",
+      "target": "Check:白细胞分类计数",
+      "type": "need_check"
+    },
+    {
+      "source": "Disease:百日咳",
+      "target": "Check:周围血白细胞计数及分类检验",
+      "type": "need_check"
+    },
+    {
+      "source": "Disease:百日咳",
+      "target": "Check:耳、鼻、咽拭子细菌培养",
+      "type": "need_check"
+    },
+    {
+      "source": "Disease:百日咳",
+      "target": "Check:血常规",
+      "type": "need_check"
+    },
+    {
+      "source": "Disease:百日咳",
+      "target": "Check:酶联免疫吸附试验",
+      "type": "need_check"
+    },
+    {
+      "source": "Disease:百日咳",
+      "target": "Disease:肺不张",
+      "type": "acompany_with"
+    },
+    {
+      "source": "Disease:百日咳",
+      "target": "Disease:小儿咳嗽",
+      "type": "acompany_with"
+    },
+    {
+      "source": "Disease:百日咳",
+      "target": "Disease:维生素A摄入过多",
+      "type": "acompany_with"
+    },
+    {
+      "source": "Disease:百日咳",
+      "target": "Department:小儿内科",
+      "type": "belongs_to"
+    },
+    {
+      "source": "Disease:苯中毒",
+      "target": "Food:白菜蛋花粥",
+      "type": "recommand_eat"
+    },
+    {
+      "source": "Disease:苯中毒",
+      "target": "Food:豆腐干炒韭菜",
+      "type": "recommand_eat"
+    },
+    {
+      "source": "Disease:苯中毒",
+      "target": "Food:素炒小白菜",
+      "type": "recommand_eat"
+    },
+    {
+      "source": "Disease:苯中毒",
+      "target": "Drug:大月晶丸",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:苯中毒",
+      "target": "Drug:注射用呋塞米",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:苯中毒",
+      "target": "Drug:布美他尼片",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:苯中毒",
+      "target": "Drug:注射用鼠神经生长因子",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:苯中毒",
+      "target": "Drug:盐酸利多卡因注射液",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:苯中毒",
+      "target": "Drug:十一味金色丸",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:苯中毒",
+      "target": "Drug:仁青芒觉",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:苯中毒",
+      "target": "Drug:注射用硫代硫酸钠",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:苯中毒",
+      "target": "Drug:地塞米松磷酸钠注射液",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:苯中毒",
+      "target": "Drug:注射用布美他尼",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:苯中毒",
+      "target": "Symptom:恶心",
+      "type": "has_symptom"
+    },
+    {
+      "source": "Disease:苯中毒",
+      "target": "Symptom:抽搐",
+      "type": "has_symptom"
+    },
+    {
+      "source": "Disease:苯中毒",
+      "target": "Symptom:感觉障碍",
+      "type": "has_symptom"
+    },
+    {
+      "source": "Disease:苯中毒",
+      "target": "Food:海蟹",
+      "type": "no_eat"
+    },
+    {
+      "source": "Disease:苯中毒",
+      "target": "Food:海参（水浸）",
+      "type": "no_eat"
+    },
+    {
+      "source": "Disease:苯中毒",
+      "target": "Food:辣椒(青、尖)",
+      "type": "no_eat"
+    },
+    {
+      "source": "Disease:苯中毒",
+      "target": "Food:海虾",
+      "type": "no_eat"
+    },
+    {
+      "source": "Disease:苯中毒",
+      "target": "Food:鸡蛋",
+      "type": "do_eat"
+    },
+    {
+      "source": "Disease:苯中毒",
+      "target": "Food:猪肉(瘦)",
+      "type": "do_eat"
+    },
+    {
+      "source": "Disease:苯中毒",
+      "target": "Food:大豆",
+      "type": "do_eat"
+    },
+    {
+      "source": "Disease:苯中毒",
+      "target": "Food:樱桃番茄",
+      "type": "do_eat"
+    },
+    {
+      "source": "Disease:苯中毒",
+      "target": "Drug:布美他尼片",
+      "type": "command_drug"
+    },
+    {
+      "source": "Disease:苯中毒",
+      "target": "Drug:十一味金色丸",
+      "type": "command_drug"
+    },
+    {
+      "source": "Disease:苯中毒",
+      "target": "Check:骨髓象分析",
+      "type": "need_check"
+    },
+    {
+      "source": "Disease:苯中毒",
+      "target": "Check:血常规",
+      "type": "need_check"
+    },
+    {
+      "source": "Disease:苯中毒",
+      "target": "Check:先令氏指数",
+      "type": "need_check"
+    },
+    {
+      "source": "Disease:苯中毒",
+      "target": "Disease:贫血",
+      "type": "acompany_with"
+    },
+    {
+      "source": "Disease:苯中毒",
+      "target": "Disease:职业病",
+      "type": "acompany_with"
+    },
+    {
+      "source": "Disease:苯中毒",
+      "target": "Department:急诊科",
+      "type": "belongs_to"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Food:山楂核桃茶",
+      "type": "recommand_eat"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Food:紫菜芙蓉汤",
+      "type": "recommand_eat"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Food:五谷糙米粥",
+      "type": "recommand_eat"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Food:五豆补益糙米粥",
+      "type": "recommand_eat"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Food:翡翠莲藕片",
+      "type": "recommand_eat"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Food:黄豆莲藕排骨汤",
+      "type": "recommand_eat"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Food:枸杞核桃粥",
+      "type": "recommand_eat"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Food:木耳核桃炖豆腐",
+      "type": "recommand_eat"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Drug:天麦消渴片",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Drug:盐酸二甲双胍缓释片",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Drug:降糖宁胶囊",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Drug:玉泉颗粒",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Drug:渴乐宁胶囊",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Drug:消渴平片",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Drug:消渴灵片",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Drug:伏格列波糖片",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Drug:十八味诃子利尿胶囊",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Drug:抗饥消渴片",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Drug:米格列醇片",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Drug:盐酸二甲双胍片",
+      "type": "recommand_drug"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Symptom:消瘦",
+      "type": "has_symptom"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Symptom:烦渴多饮",
+      "type": "has_symptom"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Symptom:血糖升高",
+      "type": "has_symptom"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Symptom:尿糖",
+      "type": "has_symptom"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Symptom:气阴两虚",
+      "type": "has_symptom"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Symptom:餐后血糖高",
+      "type": "has_symptom"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Symptom:多尿",
+      "type": "has_symptom"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Symptom:多饮",
+      "type": "has_symptom"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Symptom:血糖值升高",
+      "type": "has_symptom"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Symptom:口渴",
+      "type": "has_symptom"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Food:糖桂花",
+      "type": "no_eat"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Food:蜂蜜",
+      "type": "no_eat"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Food:冰糖",
+      "type": "no_eat"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Food:麦芽糖",
+      "type": "no_eat"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Food:西葫芦",
+      "type": "do_eat"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Food:青椒",
+      "type": "do_eat"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Food:茄子",
+      "type": "do_eat"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Food:芹菜",
+      "type": "do_eat"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Drug:降糖宁胶囊",
+      "type": "command_drug"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Drug:盐酸二甲双胍片",
+      "type": "command_drug"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Check:尿糖（GLU）",
+      "type": "need_check"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Check:极低密度脂蛋白胆固醇（VLDL-c，VLDL-ch ）",
+      "type": "need_check"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Check:口服葡萄糖耐量试验",
+      "type": "need_check"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Check:血糖仪试纸带法",
+      "type": "need_check"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Check:胰岛素原",
+      "type": "need_check"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Check:血糖",
+      "type": "need_check"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Check:空腹血葡萄糖",
+      "type": "need_check"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Check:血清乙酰乙酸",
+      "type": "need_check"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Check:抗胰岛素受体抗体",
+      "type": "need_check"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Check:胰岛素",
+      "type": "need_check"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Department:内分泌科",
+      "type": "belongs_to"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Disease:高血压",
+      "type": "acompany_with"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Disease:糖尿病性神经病",
+      "type": "acompany_with"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Disease:糖尿病乳酸性酸中毒",
+      "type": "acompany_with"
+    },
+    {
+      "source": "Disease:糖尿病",
+      "target": "Disease:糖尿病酮症酸中毒",
+      "type": "acompany_with"
+    }
+  ]
+}
